@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="60791d07-b2e8-4a80-a651-729335cf9207" name="club@localhost Mapping">
+      <data-sources db="a18747f1-f75a-46c9-86c9-6f2002e03a13" />
+      <scope>
+        <node kind="database" negative="1">
+          <node kind="schema" negative="1" />
+        </node>
+      </scope>
+    </mapping>
+    <mapping uuid="1868541e-154e-4b5d-acb6-9273aee371fc" name="club@localhost Mapping [2]">
+      <data-sources db="8eb14e03-81d3-4783-95b7-a1f64f0737f3" />
+    </mapping>
+  </component>
+</project>
