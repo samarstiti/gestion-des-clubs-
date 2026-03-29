@@ -1,5 +1,6 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -10,12 +11,23 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  signup(data: any) {
+  signup(data: any): Observable<any> {
     return this.http.post(`${this.api}/signup`, data);
   }
 
-  signin(data: any) {
+  signin(data: any): Observable<any> {
     return this.http.post(`${this.api}/signin`, data);
   }
-}
 
+  loginSession() {
+    localStorage.setItem('isLoggedIn', 'true');
+  }
+
+  logout() {
+    localStorage.removeItem('isLoggedIn');
+  }
+
+  isLoggedIn(): boolean {
+    return localStorage.getItem('isLoggedIn') === 'true';
+  }
+}

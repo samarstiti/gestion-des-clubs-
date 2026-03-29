@@ -8,23 +8,17 @@ import { Router } from '@angular/router';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-  email = "";
-  mot_de_passe = "";
+  email = '';
+  mot_de_passe = '';
 
-  constructor(private authService: AuthService,
-    private router: Router
-  ) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   login() {
-    const data = {
-      email: this.email,
-      mot_de_passe: this.mot_de_passe
-    };
-
+    const data = { email: this.email, mot_de_passe: this.mot_de_passe };
     this.authService.signin(data).subscribe({
       next: (res) => {
         console.log("SUCCESS", res);
-        alert("Login réussi");
+        this.authService.loginSession(); 
         this.router.navigate(['/home']);
       },
       error: (err) => {

@@ -1,7 +1,16 @@
-<h2>Inscrivez-vous</h2>
-<input [(ngModel)]="user.nomComplet" placeholder="Nom">
-<input [(ngModel)]="user.email" placeholder="Email">
-<input [(ngModel)]="user.telephone" placeholder="Téléphone">
+<h2>Inscription</h2>
+
+<input type="text" [(ngModel)]="user.nomComplet" placeholder="Nom complet">
+<input type="email" [(ngModel)]="user.email" placeholder="Email">
+<input type="text" [(ngModel)]="user.telephone" placeholder="Téléphone">
 <input type="password" [(ngModel)]="user.mot_de_passe" placeholder="Mot de passe">
-<button (click)="register()">S'inscrire</button>
-<p>Déjà un compte ?<a [routerLink]="['/login']">Se connecter</a></p>
+
+<label for="role">Choisissez votre rôle :</label>
+<select id="role" [(ngModel)]="user.role">
+  <option value="">-- Sélectionnez un rôle --</option>
+  <option value="user">Etudiant</option>
+    <option value="user">Membre</option>
+  <option value="admin">Responsable</option>
+</select>
+
+<button (click)="register()">S’inscrire</button>

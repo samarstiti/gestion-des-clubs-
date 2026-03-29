@@ -13,7 +13,7 @@ export class SignupComponent {
     email: '',
     telephone: '',
     mot_de_passe: '',
-    role: 'ETUDIANT'
+    role: ''
   };
 
   constructor(private authService: AuthService,

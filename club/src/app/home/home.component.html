@@ -1,3 +1,5 @@
 <h1> Plateforme de Gestion des Clubs</h1>
 
 <p>Bienvenue sur la plateforme des clubs de l'ISETJ</p>
+
+<button *ngIf="isLoggedIn()" (click)="logout()">Se déconnecter</button>
