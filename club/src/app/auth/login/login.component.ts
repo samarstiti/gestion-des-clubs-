@@ -14,17 +14,29 @@ export class LoginComponent {
   constructor(private authService: AuthService, private router: Router) {}
 
   login() {
-    const data = { email: this.email, mot_de_passe: this.mot_de_passe };
-    this.authService.signin(data).subscribe({
-      next: (res) => {
-        console.log("SUCCESS", res);
-        this.authService.loginSession(); 
-        this.router.navigate(['/home']);
-      },
-      error: (err) => {
-        console.log("ERROR", err);
-        alert("Erreur login");
+  const data = { email: this.email, mot_de_passe: this.mot_de_passe };
+
+  this.authService.signin(data).subscribe({
+    next: (res: any) => {
+      let role = 'user';
+      if (this.email.endsWith('@admin')) {
+        role = 'admin';
       }
-    });
+
+
+      localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('role', role);
+
+      alert("Login réussi");
+
+  
+      if (role === 'admin') {
+        this.router.navigate(['/admin/users']);
+      } else {
+        this.router.navigate(['/home']);
+      }
+    },
+    error: () => alert("Erreur login")
+  });
   }
 }
