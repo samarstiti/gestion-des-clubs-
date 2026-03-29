@@ -1,9 +1,10 @@
 package gestion_de_club.gestion_de_club.configuration;
 
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
+@Configuration
 public class corsconfig {
   @Bean
     public WebMvcConfigurer corsConfigurer() {
