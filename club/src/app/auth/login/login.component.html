@@ -1,0 +1,5 @@
+<h2>Connectez-vous</h2>
+<input [(ngModel)]="email" placeholder="Email">
+<input [(ngModel)]="mot_de_passe" type="password" placeholder="Mot de passe">
+<button (click)="login()">Se connecter</button>
+<a [routerLink]="['/signup']">Créer un compte</a>
