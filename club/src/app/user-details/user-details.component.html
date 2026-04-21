@@ -1,9 +1,17 @@
-<h2>User Details</h2>
+<div class="table-container details-card">
 
-<div *ngIf="user">
-  <p><strong>ID:</strong> {{ user.id }}</p>
-  <p><strong>Nom:</strong> {{ user.nomComplet }}</p>
-  <p><strong>Email:</strong> {{ user.email }}</p>
-  <p><strong>Téléphone:</strong> {{ user.telephone }}</p>
-  <p><strong>Role:</strong> {{ user.role }}</p>
+  <h2>Détails de l'utilisateur</h2>
+
+  <div *ngIf="user" class="details-content">
+    <p><strong>ID :</strong> {{ user.id }}</p>
+    <p><strong>Nom :</strong> {{ user.nomComplet }}</p>
+    <p><strong>Email :</strong> {{ user.email }}</p>
+    <p><strong>Téléphone :</strong> {{ user.telephone }}</p>
+    <p><strong>Rôle :</strong> {{ user.role }}</p>
+  </div>
+
+  <button class="btn edit" routerLink="/users">
+    Retour à la liste
+  </button>
+
 </div>
