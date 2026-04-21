@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <div class="logo">
+    Gestion des Clubs
+  </div>
+  <ul class="nav-links">
+    <li><a routerLink="/">Accueil</a></li>
+    <li><a routerLink="/">Clubs</a></li>
+
+    <li *ngIf="isLoggedIn">
+      <a (click)="logout()" style="cursor:pointer;">Logout</a>
+    </li>
+
+  </ul>
+</nav>

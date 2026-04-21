@@ -9,15 +9,14 @@ export class AdminGuard implements CanActivate {
   constructor(private router: Router) {}
 
   canActivate(): boolean {
-    // Vérifie si l'utilisateur est admin
     const role = localStorage.getItem('role');
 
     if (role === 'admin') {
-      return true; // accès autorisé
+      return true; 
     }
 
     alert("Accès refusé : vous n'êtes pas administrateur");
-    this.router.navigate(['/home']); // redirige vers home
+    this.router.navigate(['/home']); 
     return false;
   }
 }

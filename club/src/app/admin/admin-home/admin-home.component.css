@@ -1,0 +1,155 @@
+/* ===== GLOBAL ===== */
+.page-container {
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7f5;
+  min-height: 100vh;
+}
+
+/* ===== TITLE ===== */
+h2 {
+  text-align: center;
+  color: #1b5e20;
+  margin-bottom: 20px;
+}
+
+/* ===== STATS CARDS ===== */
+.stats {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #ffffff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  min-width: 150px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  border: 1px solid #e0efe5;
+}
+
+.card h3 {
+  font-size: 14px;
+  color: #2e7d32;
+}
+
+.card p {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1b5e20;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+  max-width: 1000px;
+  margin: auto;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border: 1px solid #dfeee3;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #e8f5e9;
+}
+
+th {
+  padding: 12px;
+  text-align: left;
+  color: #2e7d32;
+  border-bottom: 2px solid #c8e6c9;
+}
+
+td {
+  padding: 12px;
+  border-top: 1px solid #ecf5ee;
+}
+
+/* Hover */
+tbody tr:hover {
+  background: #f1f8f4;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge.active {
+  background: #d0f0dc;
+  color: #1b5e20;
+}
+
+.badge.inactive {
+  background: #fdecea;
+  color: #c62828;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+/* Archive / Reactivate */
+.btn.archive {
+  background: linear-gradient(135deg, #e53935, #b71c1c);
+  color: white;
+}
+
+.btn.archive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(229,57,53,0.3);
+}
+
+/* ===== EMPTY ===== */
+.empty {
+  text-align: center;
+  padding: 15px;
+  color: #888;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .stats {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 10px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  td {
+    border: none;
+  }
+}

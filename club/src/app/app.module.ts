@@ -8,6 +8,11 @@ import { LoginComponent } from './auth/login/login.component';
 import { SignupComponent } from './auth/signup/signup.component';
 import { HomeComponent } from './home/home.component';
 import { AdminUsersComponent } from './admin/admin-users/admin-users.component';
+import { AdminHomeComponent } from './admin/admin-home/admin-home.component';
+import { ListComponent } from './club/list/list.component';
+import { FormComponent } from './club/form/form.component';
+import { HeaderComponent } from './shared/header/header.component';
+import { NavbarComponent } from './admin/navbar/navbar.component';
 
 @NgModule({
   declarations: [
@@ -15,12 +20,17 @@ import { AdminUsersComponent } from './admin/admin-users/admin-users.component';
     LoginComponent,
     SignupComponent,
     HomeComponent,
-    AdminUsersComponent
+    AdminUsersComponent,
+    AdminHomeComponent,
+    ListComponent,
+    FormComponent,
+    HeaderComponent,
+    NavbarComponent
   ],
-  
+
   imports: [
-    AppRoutingModule,
     BrowserModule,
+    AppRoutingModule,
     FormsModule,
     HttpClientModule
   ],

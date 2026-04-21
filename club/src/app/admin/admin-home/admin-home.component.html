@@ -1,0 +1,78 @@
+<div class="page-container">
+
+  <h2>Dashboard Admin - Clubs</h2>
+
+  <!-- ===== STATS ===== -->
+  <div class="stats">
+
+    <div class="card">
+      <h3>Total clubs</h3>
+      <p>{{ totalClubs }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Actifs</h3>
+      <p>{{ activeClubs }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Archivés</h3>
+      <p>{{ archivedClubs }}</p>
+    </div>
+
+  </div>
+
+  <!-- ===== TABLE ===== -->
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Statut</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let club of clubs">
+
+          <td>{{ club.nom }}</td>
+
+          <td>{{ club.mail }}</td>
+
+          <td>
+            <span 
+              class="badge" 
+              [class.active]="club.actif"
+              [class.inactive]="!club.actif">
+              {{ club.actif ? 'Actif' : 'Archivé' }}
+            </span>
+          </td>
+
+          <td>
+            <button 
+              class="btn archive"
+              (click)="archiveClub(club)">
+              {{ club.actif ? 'Archiver' : 'Réactiver' }}
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="clubs.length === 0">
+          <td colspan="4" class="empty">
+            Aucun club trouvé
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,7 @@
+<h2>Créer un club</h2>
+<form (ngSubmit)="save()">
+  <input type="text" [(ngModel)]="club.nom" name="nom" placeholder="Nom" required>
+  <input type="email" [(ngModel)]="club.mail" name="mail" placeholder="Email" required>
+  <input type="text" [(ngModel)]="club.logo" name="logo" placeholder="Logo">
+  <button type="submit">Enregistrer</button>
+</form>

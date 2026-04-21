@@ -7,4 +7,8 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'club';
+ get isAdmin(): boolean {
+  return localStorage.getItem('role') === 'ADMIN';
 }
+}
+

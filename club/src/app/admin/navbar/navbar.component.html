@@ -1,0 +1,57 @@
+<nav class="navbar">
+
+  <!-- LOGO -->
+  <div class="logo">
+    Admin Panel
+  </div>
+
+ LINKS 
+  <ul class="nav-links">
+
+      <!--<li>
+      <a routerLink="/admin" routerLinkActive="active">
+        Dashboard
+      </a>
+    </li>-->
+
+    <li>
+      <a routerLink="/admin/users" routerLinkActive="active">
+        Utilisateurs
+      </a>
+    </li>
+
+    <!-- DROPDOWN CLUBS -->
+    <li class="dropdown">
+
+      <!-- CLICK -->
+      <a (click)="toggleClubsMenu()" class="dropdown-toggle">
+        Clubs ▾
+      </a>
+
+      <!-- MENU -->
+      <ul class="dropdown-menu" *ngIf="isClubMenuOpen">
+
+        <li>
+          <a routerLink="/admin/clubs" (click)="closeMenu()">
+            Liste des clubs
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/admin/clubs/form" (click)="closeMenu()">
+            Ajouter un club
+          </a>
+        </li>
+
+      </ul>
+
+    </li>
+
+  </ul>
+
+  <!-- LOGOUT -->
+  <button class="logout-btn" (click)="logout()">
+    Déconnexion
+  </button>
+
+</nav>

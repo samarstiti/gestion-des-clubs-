@@ -17,7 +17,7 @@ export class AdminUsersComponent implements OnInit {
   }
 
   getAllUsers() {
-    // Appel API pour récupérer tous les utilisateurs
+   
     this.authService.getAllUsers().subscribe({
       next: (res: any) => this.users = res,
       error: () => alert("Erreur lors du chargement des utilisateurs")
@@ -27,7 +27,7 @@ export class AdminUsersComponent implements OnInit {
   deleteUser(userId: string) {
     if (confirm("Voulez-vous vraiment supprimer cet utilisateur ?")) {
       this.authService.deleteUser(userId).subscribe({
-        next: () => this.getAllUsers(), // rafraîchir la liste
+        next: () => this.getAllUsers(), 
         error: () => alert("Erreur lors de la suppression")
       });
     }
