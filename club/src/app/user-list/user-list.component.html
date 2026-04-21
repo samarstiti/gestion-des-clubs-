@@ -1,0 +1,45 @@
+<div class="table-container">
+
+  <h2>Liste des utilisateurs</h2>
+
+  <a routerLink="/create-user" class="btn save">
+    Ajouter utilisateur
+  </a>
+
+  <br><br>
+
+  <table>
+    <thead>
+      <tr>
+
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Rôle</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+
+        <td>{{ user.nomComplet }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.telephone }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button class="btn edit"
+                  (click)="userDetails(user.id!)">
+            Details
+          </button>
+
+          <button class="btn archive"
+                  (click)="deleteUser(user.id!)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
