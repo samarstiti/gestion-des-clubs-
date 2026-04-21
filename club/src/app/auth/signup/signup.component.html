@@ -8,9 +8,10 @@
 <label for="role">Choisissez votre rôle :</label>
 <select id="role" [(ngModel)]="user.role">
   <option value="">-- Sélectionnez un rôle --</option>
-  <option value="user">Etudiant</option>
-    <option value="user">Membre</option>
-  <option value="admin">Responsable</option>
+  <option value="etudiant">Etudiant</option>
+    <option value="membre">Membre</option>
+  <option value="responsable">Responsable</option>
 </select>
 
 <button (click)="register()">S’inscrire</button>
+

@@ -8,6 +8,9 @@ import { LoginComponent } from './auth/login/login.component';
 import { SignupComponent } from './auth/signup/signup.component';
 import { HomeComponent } from './home/home.component';
 import { AdminUsersComponent } from './admin/admin-users/admin-users.component';
+import { CreateUserComponent } from './create-user/create-user.component';
+import { UserListComponent } from './user-list/user-list.component';
+import { UserDetailsComponent } from './user-details/user-details.component';
 
 @NgModule({
   declarations: [
@@ -15,9 +18,10 @@ import { AdminUsersComponent } from './admin/admin-users/admin-users.component';
     LoginComponent,
     SignupComponent,
     HomeComponent,
-    AdminUsersComponent
+    AdminUsersComponent,
+    
   ],
-  
+
   imports: [
     AppRoutingModule,
     BrowserModule,
