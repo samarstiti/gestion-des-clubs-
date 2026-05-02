@@ -14,7 +14,7 @@ import lombok.*;
 public class club {
     @Id
     @GeneratedValue
-    Integer id;
+    Long  id;
     String nom;
     String mail;
     String logo;

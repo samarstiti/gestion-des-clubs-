@@ -53,14 +53,14 @@ public class ClubService {
     }
 
     // Get by id
-    public clubDto getById(Integer id) {
+    public clubDto getById(Long id) {
         club club = clubRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Club introuvable avec l'id : " + id));
         return mapToDto(club);
     }
 
     // Update
-    public clubDto update(Integer id, clubDto dto) {
+    public clubDto update(Long id, clubDto dto) {
         club existingClub = clubRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Club introuvable avec l'id : " + id));
 
@@ -75,7 +75,7 @@ public class ClubService {
     }
 
     // Delete
-    public void delete(Integer id) {
+    public void delete(Long id) {
         if (!clubRepository.existsById(id)) {
             throw new RuntimeException("Club introuvable avec l'id : " + id);
         }

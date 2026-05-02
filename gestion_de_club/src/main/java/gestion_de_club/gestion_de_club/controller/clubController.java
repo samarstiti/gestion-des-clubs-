@@ -30,20 +30,20 @@ public class clubController {
 
     // Récupérer un club par id
     @GetMapping("/{id}")
-    public ResponseEntity<clubDto> getClubById(@PathVariable Integer id) {
+    public ResponseEntity<clubDto> getClubById(@PathVariable Long id) {
         return ResponseEntity.ok(clubDtoService.getById(id));
     }
 
 
     @PutMapping("/{id}")
     public ResponseEntity<clubDto> updateClub(
-            @PathVariable Integer id,
+            @PathVariable Long id,
             @RequestBody clubDto dto) {
         return ResponseEntity.ok(clubDtoService.update(id, dto));
     }
 
        @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteClub(@PathVariable Integer id) {
+    public ResponseEntity<String> deleteClub(@PathVariable Long id) {
         clubDtoService.delete(id);
         return ResponseEntity.ok("Club supprimé avec succès");
     }
