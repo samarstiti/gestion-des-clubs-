@@ -2,13 +2,7 @@ package gestion_de_club.gestion_de_club.controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import gestion_de_club.gestion_de_club.dto.userDto;
 import gestion_de_club.gestion_de_club.service.UserDtoService;
@@ -42,5 +36,9 @@ public UserDtoController(UserDtoService userDtoService){
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable Long id) {
         userDtoService.delete(id);
+    }
+    @PutMapping("/{id}")
+    public userDto update(@PathVariable Long id, @RequestBody userDto dto) {
+        return userDtoService.update(id, dto);
     }
 }

@@ -63,4 +63,20 @@ public UserDtoService(userRepository userRepository){
     public void delete(Long id) {
         userRepository.deleteById(id);
     }
+    @Transactional
+    public userDto update(Long id, userDto dto) {
+
+        user existingUser = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        existingUser.setNomComplet(dto.getNomComplet());
+        existingUser.setEmail(dto.getEmail());
+        existingUser.setRole(dto.getRole());
+        existingUser.setTelephone(dto.getTelephone());
+        existingUser.setMot_de_passe(dto.getMot_de_passe());
+
+        user updated = userRepository.save(existingUser);
+
+        return mapToDto(updated);
+    }
 }
