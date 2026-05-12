@@ -8,15 +8,9 @@ import { Router } from '@angular/router';
 })
 export class NavbarComponent {
 
-  constructor(private router: Router) {}
-
-
   isClubMenuOpen = false;
 
-  logout(): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('role');
-  }
+  constructor(private router: Router) {}
 
   toggleClubsMenu(): void {
     this.isClubMenuOpen = !this.isClubMenuOpen;
@@ -26,11 +20,18 @@ export class NavbarComponent {
     this.isClubMenuOpen = false;
   }
 
-  get isAdmin(): boolean {
-    return localStorage.getItem('role') === 'ADMIN';
+  logout(): void {
+    // 🔥 1. clear storage
+    localStorage.clear();
+
+    // 🔥 2. close menu
+    this.isClubMenuOpen = false;
+
+    // 🔥 3. redirect login
+    this.router.navigate(['/login']);
   }
 
-  goTo(path: string): void {
-    this.router.navigate([path]);
+  get isAdmin(): boolean {
+    return localStorage.getItem('role') === 'Admin';
   }
 }

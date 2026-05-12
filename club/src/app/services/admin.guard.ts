@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+/*import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 
 @Injectable({
@@ -9,14 +9,15 @@ export class AdminGuard implements CanActivate {
   constructor(private router: Router) {}
 
   canActivate(): boolean {
+
     const role = localStorage.getItem('role');
 
-    if (role === 'admin') {
-      return true; 
+    if (role === 'ROLE_ADMIN') {
+      return true;
     }
 
-    alert("Accès refusé : vous n'êtes pas administrateur");
-    this.router.navigate(['/home']); 
+    alert("Accès refusé : Admin uniquement");
+    this.router.navigate(['/home']);
     return false;
   }
-}
+}*/

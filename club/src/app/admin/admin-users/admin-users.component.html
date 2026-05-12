@@ -1,27 +1,83 @@
-<h2>Gestion des utilisateurs</h2>
+<div class="page-container">
 
-<table border="1">
-  <thead>
-    <tr>
-      <th>Nom</th>
-      <th>Email</th>
-      <th>Rôle</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let user of users">
-      <td>{{ user.nomComplet }}</td>
-      <td>{{ user.email }}</td>
-      <td>{{ user.role }}</td>
-      <td>
-        <button (click)="toggleRole(user)">
-          Changer rôle
-        </button>
-        <button (click)="deleteUser(user.id)">
-          Supprimer
-        </button>
-      </td>
-    </tr>
-  </tbody>
-</table>
+  <h2>Gestion des utilisateurs</h2>
+
+  <!-- ============ FILTRES ============ -->
+  <div class="filters">
+    <button (click)="showAll()">Tous</button>
+    <button (click)="filterUsers('Responsable')">Responsables</button>
+    <button (click)="filterUsers('Etudiant')">Étudiants</button>
+    <button (click)="filterMembers()">Membres de club</button>
+  </div>
+
+  <!-- ============ TABLEAU ============ -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Club</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- Message si liste vide -->
+        <tr *ngIf="filteredUsers.length === 0">
+          <td colspan="5" class="empty">Aucun utilisateur trouvé.</td>
+        </tr>
+
+        <tr *ngFor="let user of filteredUsers">
+
+          <td>{{ user.nomComplet }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="role-badge" [ngClass]="user.role | lowercase">
+              {{ user.role }}
+            </span>
+          </td>
+
+          <!-- Colonne Club : select pour Responsable, nom du club sinon -->
+          <td>
+            <ng-container *ngIf="user.role === 'Responsable'; else clubReadonly">
+              <select [(ngModel)]="user.selectedClubId">
+                <option [ngValue]="null">-- choisir un club --</option>
+                <!--
+                  ✅ [ngValue] au lieu de [value] :
+                  conserve le type number, évite la conversion string
+                -->
+                <option *ngFor="let club of clubs" [ngValue]="club.id">
+                  {{ club.nom }}
+                </option>
+              </select>
+            </ng-container>
+
+            <ng-template #clubReadonly>
+              <span *ngIf="user.nomClub; else noClub">{{ user.nomClub }}</span>
+              <ng-template #noClub><span class="muted">—</span></ng-template>
+            </ng-template>
+          </td>
+
+          <!-- Actions -->
+          <td class="actions">
+            <button
+              *ngIf="user.role === 'Responsable'"
+              class="btn-assign"
+              (click)="assignClub(user)"
+              [disabled]="!user.selectedClubId"
+            >
+              Affecter
+            </button>
+            <button class="btn-delete" (click)="deleteUser(user.id)">
+              Supprimer
+            </button>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

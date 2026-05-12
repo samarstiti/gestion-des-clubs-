@@ -7,18 +7,23 @@ export interface Club {
   nom: string;
   mail: string;
   logo: string;
-  actif: boolean; // 👈 doit être boolean
+  actif: boolean;
+  description: string;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class ClubService {
-  private apiUrl = 'http://localhost:8080/api/clubs'; 
+
+  private apiUrl = 'http://localhost:8080/api/clubs';
+
   constructor(private http: HttpClient) {}
+
   createClub(club: Club): Observable<Club> {
     return this.http.post<Club>(this.apiUrl, club);
   }
+
   getClubs(): Observable<Club[]> {
     return this.http.get<Club[]>(this.apiUrl);
   }
@@ -30,9 +35,11 @@ export class ClubService {
   updateClub(id: number, club: Club): Observable<Club> {
     return this.http.put<Club>(`${this.apiUrl}/${id}`, club);
   }
+
   deleteClub(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
   archiveClub(id: number): Observable<Club> {
     return this.http.put<Club>(`${this.apiUrl}/${id}`, { actif: false });
   }

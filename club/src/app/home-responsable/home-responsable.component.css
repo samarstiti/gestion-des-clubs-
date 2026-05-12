@@ -1,0 +1,145 @@
+/* ===== CONTAINER ===== */
+.container {
+  width: 90%;
+  margin: 40px auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== TITLE ===== */
+h1 {
+  text-align: center;
+  margin-bottom: 35px;
+  color: #222;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+/* ===== EMPTY MESSAGE ===== */
+.empty-msg {
+  text-align: center;
+  font-size: 18px;
+  color: #888;
+  margin-top: 50px;
+}
+
+/* ===== GRID ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* ===== USERNAME ===== */
+.card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+/* ===== TEXT ===== */
+.card p {
+  margin: 10px 0;
+  font-size: 16px;
+  color: #555;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  padding: 7px 14px;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  display: inline-block;
+}
+
+/* EN ATTENTE */
+.en-attente {
+  background: #f39c12;
+}
+
+/* ACCEPTE */
+.accepte {
+  background: #27ae60;
+}
+
+/* REFUSE */
+.refuse {
+  background: #e74c3c;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+}
+
+/* ===== BUTTONS ===== */
+.actions button {
+  flex: 1;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* ACCEPT */
+.btn-accept {
+  background: #2ecc71;
+  color: white;
+}
+
+.btn-accept:hover {
+  background: #27ae60;
+}
+
+/* REFUSE */
+.btn-refuse {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-refuse:hover {
+  background: #c0392b;
+}
+
+/* ===== DISABLED ===== */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+
+  .container {
+    width: 95%;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

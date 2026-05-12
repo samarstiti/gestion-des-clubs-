@@ -10,7 +10,7 @@ export class ListComponent implements OnInit {
 
   clubs: Club[] = [];
   selectedClub: any = null;
-selectedFile: File | null = null;
+  selectedFile: File | null = null;
 
 constructor(private clubService: ClubService) {}
   ngOnInit(): void {
@@ -26,7 +26,7 @@ onFileSelected(event: any) {
   this.selectedFile = event.target.files[0];
 }
 editClub(club: any) {
-  this.selectedClub = { ...club }; // copie du club
+  this.selectedClub = { ...club }; 
 }
 
 updateClub() {
@@ -52,7 +52,7 @@ updateClub() {
   };
 
   this.clubService.updateClub(club.id!, updatedClub).subscribe(() => {
-    club.actif = !club.actif; // mise à jour UI immédiate
+    club.actif = !club.actif; 
   });
 }
 }

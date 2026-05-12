@@ -1,53 +1,58 @@
 package gestion_de_club.gestion_de_club.controller;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import gestion_de_club.gestion_de_club.dto.adhesionDTO;
 import gestion_de_club.gestion_de_club.service.AdhesionService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/adhesions")
+@CrossOrigin(origins = "http://localhost:4200")
 public class adhesionController {
-    private final AdhesionService adhesionService;
 
-    public adhesionController(AdhesionService adhesionService) {
-        this.adhesionService = adhesionService;
+    private final AdhesionService service;
+
+    public adhesionController(AdhesionService service) {
+        this.service = service;
     }
 
-    // ---------------- CREATE ----------------
     @PostMapping
-
-    public ResponseEntity<adhesionDTO> create(@RequestBody adhesionDTO dto) {
-        return ResponseEntity.ok(adhesionService.create(dto));
+    public adhesionDTO create(@RequestBody adhesionDTO dto) {
+        return service.create(dto);
     }
 
-    // ---------------- GET BY ID ----------------
-    @GetMapping("/{id}")
-    public ResponseEntity<adhesionDTO> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(adhesionService.getById(id));
+    @GetMapping("/user/{id}")
+    public List<adhesionDTO> byUser(@PathVariable Long id) {
+        return service.getByUser(id);
     }
 
-    // ---------------- GET ALL ----------------
-    @GetMapping
-    public ResponseEntity<List<adhesionDTO>> getAll() {
-        return ResponseEntity.ok(adhesionService.getAll());
+    @GetMapping("/club/{id}")
+    public List<adhesionDTO> byClub(@PathVariable Long id) {
+        return service.getByClub(id);
     }
 
-    // ---------------- UPDATE ----------------
-    @PutMapping("/{id}")
-    public ResponseEntity<adhesionDTO> update(
-            @PathVariable Long id,
-            @RequestBody adhesionDTO dto
-    ) {
-        return ResponseEntity.ok(adhesionService.update(id, dto));
+    @PutMapping("/{id}/accepter")
+    public adhesionDTO accepter(@PathVariable Long id) {
+        return service.updateStatus(id, "ACCEPTE");
     }
 
-    // ---------------- DELETE ----------------
+    @PutMapping("/{id}/refuser")
+    public adhesionDTO refuser(@PathVariable Long id) {
+        return service.updateStatus(id, "REFUSE");
+    }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        adhesionService.delete(id);
-        return ResponseEntity.noContent().build();
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
     }
 }

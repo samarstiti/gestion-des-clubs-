@@ -2,6 +2,9 @@
 <form (ngSubmit)="save()">
   <input type="text" [(ngModel)]="club.nom" name="nom" placeholder="Nom" required>
   <input type="email" [(ngModel)]="club.mail" name="mail" placeholder="Email" required>
-  <input type="text" [(ngModel)]="club.logo" name="logo" placeholder="Logo">
+  <textarea [(ngModel)]="club.description" name="description" placeholder="Description du club">
+</textarea>
+
+  <input type="file" (change)="onFileSelected($event)" accept="image/*">
   <button type="submit">Enregistrer</button>
 </form>

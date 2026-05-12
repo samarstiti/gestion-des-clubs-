@@ -12,5 +12,7 @@ public class userDto {
     private String telephone;
     private String mot_de_passe;
     private String role;
+    private String nomClub;
+    private Long idClub;
 
 }

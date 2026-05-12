@@ -1,10 +1,20 @@
 package gestion_de_club.gestion_de_club.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-
 import java.time.LocalDate;
-import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 @Getter
 @Setter
 @Builder
@@ -12,13 +22,21 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class adhesion {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String Status;
-    private LocalDate date_demande_adhesion;
-    @ManyToOne
-    club club;
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.DETACH)
-    user user;
+
+    private String status; // EN_ATTENTE, ACCEPTE, REFUSE
+
+    private LocalDate dateDemandeAdhesion;
+
+   
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private user user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "club_id")
+    private club club;
 }

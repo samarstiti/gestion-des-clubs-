@@ -1,0 +1,73 @@
+/* CENTRER LA PAGE */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f4f7f9;
+}
+
+/* BOX INSCRIPTION */
+.login-box {
+  width: 320px;
+  padding: 25px;
+  background: white;
+  border: 2px solid #2e7d32;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* TITRE */
+h2 {
+  text-align: center;
+  color: #2e7d32;
+}
+
+/* INPUT + SELECT */
+input,
+select {
+  padding: 10px;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+/* FOCUS */
+input:focus,
+select:focus {
+  border-color: #43a047;
+  box-shadow: 0 0 0 2px rgba(67,160,71,0.2);
+}
+
+/* LABEL */
+label {
+  font-size: 14px;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* BUTTON */
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #43a047;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* HOVER BUTTON */
+button:hover {
+  background: #2e7d32;
+}
+.login-box a:hover {
+  color: #1b5e20;
+  text-decoration: underline;
+}

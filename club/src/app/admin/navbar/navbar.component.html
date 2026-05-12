@@ -2,17 +2,11 @@
 
   <!-- LOGO -->
   <div class="logo">
-    Admin Panel
+    ISET-CLUBS
   </div>
 
- LINKS 
+  <!-- MENU -->
   <ul class="nav-links">
-
-      <!--<li>
-      <a routerLink="/admin" routerLinkActive="active">
-        Dashboard
-      </a>
-    </li>-->
 
     <li>
       <a routerLink="/admin/users" routerLinkActive="active">
@@ -20,25 +14,23 @@
       </a>
     </li>
 
-    <!-- DROPDOWN CLUBS -->
+    <!-- ===== DROPDOWN CLUBS ===== -->
     <li class="dropdown">
 
-      <!-- CLICK -->
-      <a (click)="toggleClubsMenu()" class="dropdown-toggle">
+      <a class="dropdown-toggle">
         Clubs ▾
       </a>
 
-      <!-- MENU -->
-      <ul class="dropdown-menu" *ngIf="isClubMenuOpen">
+      <ul class="dropdown-menu">
 
         <li>
-          <a routerLink="/admin/clubs" (click)="closeMenu()">
+          <a routerLink="/admin/clubs">
             Liste des clubs
           </a>
         </li>
 
         <li>
-          <a routerLink="/admin/clubs/form" (click)="closeMenu()">
+          <a routerLink="/admin/clubs/form">
             Ajouter un club
           </a>
         </li>
@@ -49,7 +41,7 @@
 
   </ul>
 
-  <!-- LOGOUT -->
+  <!-- ACTION -->
   <button class="logout-btn" (click)="logout()">
     Déconnexion
   </button>

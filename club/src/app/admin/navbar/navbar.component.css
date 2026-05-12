@@ -2,55 +2,91 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 25px;
-  background: linear-gradient(135deg, #1b5e20, #2e7d32);
+  padding: 12px 25px;
+  background: #1b5e20;
   color: white;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  font-family: 'Segoe UI', sans-serif;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-/* LOGO */
+/* ===== LOGO ===== */
 .logo {
-  font-size: 18px;
-  font-weight: bold;
+  font-size: 20px;
+  font-weight: 800;
 }
 
-/* LINKS */
+/* ===== MENU ===== */
 .nav-links {
-  list-style: none;
   display: flex;
   gap: 20px;
+  list-style: none;
 }
 
-.nav-links li a {
-  text-decoration: none;
+.nav-links a {
   color: white;
-  font-size: 14px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  transition: 0.3s;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
 }
 
-.nav-links li a:hover {
+.nav-links a:hover {
   background: rgba(255,255,255,0.15);
 }
 
-/* ACTIVE LINK */
-.active {
-  background: rgba(255,255,255,0.25);
+/* ===== DROPDOWN ===== */
+.dropdown {
+  position: relative;
 }
 
-/* LOGOUT */
+/* menu caché par défaut */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  min-width: 180px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  display: none;
+  flex-direction: column;
+  padding: 8px 0;
+  z-index: 1000;
+}
+
+/* afficher au hover */
+.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+/* items */
+.dropdown-menu li {
+  list-style: none;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 15px;
+  color: #1b5e20;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+  background: #e8f5e9;
+}
+
+/* ===== LOGOUT ===== */
 .logout-btn {
-  background: #e53935;
+  background: #ef4444;
   border: none;
   padding: 8px 14px;
-  color: white;
   border-radius: 8px;
+  color: white;
   cursor: pointer;
-  transition: 0.3s;
+  font-weight: 600;
 }
 
 .logout-btn:hover {
-  background: #c62828;
-  transform: translateY(-2px);
+  background: #dc2626;
 }

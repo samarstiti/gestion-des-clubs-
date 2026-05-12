@@ -1,126 +1,328 @@
-/* ===== TABLE ===== */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 1px solid #dfeee3; /* bordure externe */
-  border-radius: 10px;
+/* list.component.css
+   Inspiré de votre style : cartes flottantes, badges colorés, boutons pleins
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ===== CONTAINER ===== */
+.page-container {
+  width: 90%;
+  margin: 40px auto;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* ===== TABLE CARD ===== */
+.table-container {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border: 1px solid #f0f0f0;
   overflow: hidden;
 }
 
-/* Header */
-thead {
-  background: #e8f5e9;
-  border-bottom: 2px solid #c8e6c9;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-th {
-  padding: 12px;
+/* ===== THEAD ===== */
+thead tr {
+  background: #f8f8f8;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+thead th {
+  padding: 14px 18px;
   text-align: left;
-  font-size: 14px;
-  color: #2e7d32;
-  border-right: 1px solid #dfeee3;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #888;
+  white-space: nowrap;
 }
 
-/* enlever la bordure à droite du dernier th */
-th:last-child {
-  border-right: none;
+/* ===== TBODY ===== */
+tbody tr {
+  border-bottom: 1px solid #f5f5f5;
+  transition: background 0.2s;
 }
 
-/* Cells */
-td {
-  padding: 12px;
-  border-top: 1px solid #ecf5ee;
-  border-right: 1px solid #ecf5ee;
+tbody tr:last-child {
+  border-bottom: none;
 }
 
-/* enlever bordure droite dernier td */
-td:last-child {
-  border-right: none;
-}
-
-/* Hover */
 tbody tr:hover {
-  background: #f1f8f4;
+  background: #fafafa;
 }
 
-/* ===== CONTAINER ===== */
-.table-container {
-  border: 1px solid #e0efe5;
+tbody td {
+  padding: 16px 18px;
+  color: #333;
+  vertical-align: middle;
 }
 
-/* ===== FORM ===== */
-.edit-container {
-  border: 1px solid #e0efe5;
+/* ===== LOGO ===== */
+.club-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #f0f0f0;
+  display: block;
 }
 
-/* ===== INPUTS ===== */
-.form-group input {
-  border: 1px solid #c8e6c9;
+.logo-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: #4f46e5;
 }
-/* ===== BASE BUTTON ===== */
-.btn {
-  border: none;
-  padding: 10px 14px;
-  border-radius: 10px;
+
+/* ===== NOM / EMAIL ===== */
+.club-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #111;
+}
+
+.club-email {
+  font-size: 14px;
+  color: #888;
+}
+
+/* ===== DESCRIPTION ===== */
+.desc-hover {
+  max-width: 240px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  padding: 6px 14px;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
   font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  display: inline-block;
+}
+
+.badge.actif   { background: #27ae60; }
+.badge.inactif { background: #bdc3c7; }
+
+/* ===== ACTIONS ===== */
+.actions {
+  display: flex;
   gap: 10px;
-  letter-spacing: 0.3px;
 }
 
-/* ===== EDIT (VERT PRINCIPAL) ===== */
-.btn.edit {
-  background: linear-gradient(135deg, #43a047, #2e7d32);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(67, 160, 71, 0.25);
+.actions button {
+  border: none;
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.btn.edit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(67, 160, 71, 0.35);
+.btn-edit            { background: #eef2ff; color: #4f46e5; }
+.btn-edit:hover      { background: #e0e7ff; }
+
+.btn-archive         { background: #e74c3c; color: white; }
+.btn-archive:hover   { background: #c0392b; }
+
+.btn-restore         { background: #2ecc71; color: white; }
+.btn-restore:hover   { background: #27ae60; }
+
+/* ===== EMPTY STATE ===== */
+.empty-row td {
+  text-align: center;
+  padding: 50px 1rem;
+  font-size: 18px;
+  color: #888;
 }
 
-/* ===== ARCHIVE (ROUGE MODERNE) ===== */
-.btn.archive {
-  background: linear-gradient(135deg, #e53935, #b71c1c);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.25);
+/* ===== EDIT PANEL ===== */
+.edit-panel {
+  width: 360px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 20px;
 }
 
-.btn.archive:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(229, 57, 53, 0.35);
+.panel-header h3 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #111;
+  margin: 0 0 4px;
 }
 
-/* ===== SAVE (VERT FORT) ===== */
-.btn.save {
-  background: linear-gradient(135deg, #00c853, #2e7d32);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 200, 83, 0.25);
+.panel-subtitle {
+  font-size: 14px;
+  color: #888;
+  margin: 0;
 }
 
-.btn.save:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(0, 200, 83, 0.35);
+/* ===== CHAMPS ===== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
-/* ===== CANCEL (GRIS MODERNE) ===== */
-.btn.cancel {
-  background: #eceff1;
-  color: #37474f;
-  border: 1px solid #cfd8dc;
+.field label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.btn.cancel:hover {
-  background: #cfd8dc;
-  transform: translateY(-2px);
+.field input,
+.field textarea {
+  padding: 12px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* ===== ACTIVE CLICK ===== */
-.btn:active {
-  transform: scale(0.97);
+.field input:focus,
+.field textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.5;
+}
+
+/* ===== FILE UPLOAD ===== */
+.file-upload-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.file-upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px dashed #c7d2fe;
+  border-radius: 12px;
+  background: #eef2ff;
+  font-size: 13px;
+  font-weight: bold;
+  color: #4f46e5;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.file-upload-label:hover  { background: #e0e7ff; }
+
+.file-upload-label input[type="file"] { display: none; }
+
+.edit-panel .club-logo {
+  width: 50px;
+  height: 50px;
+}
+
+/* ===== PANEL FOOTER ===== */
+.panel-footer {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.panel-footer button {
+  flex: 1;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.btn-cancel       { background: #f4f4f5; color: #888; }
+.btn-cancel:hover { background: #e4e4e7; }
+
+.btn-save         { background: #4f46e5; color: white; }
+.btn-save:hover   { background: #4338ca; }
+.btn-save:active  { transform: scale(0.98); }
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 960px) {
+  .page-container {
+    flex-direction: column;
+  }
+
+  .edit-panel {
+    width: 100%;
+    position: static;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .page-container {
+    width: 95%;
+    margin: 20px auto;
+  }
+
+  thead th:nth-child(4),
+  tbody td:nth-child(4) { display: none; }
+
+  .actions { flex-direction: column; }
 }

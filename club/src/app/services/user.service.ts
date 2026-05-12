@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { User } from '../user';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -8,23 +7,24 @@ import { Observable } from 'rxjs';
 })
 export class UserService {
 
-  private baseURL = 'http://localhost:8080/api/users';
+  private apiUrl = 'http://localhost:8080/api/users';
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(private http: HttpClient) {}
 
-  getUserList(): Observable<User[]> {
-    return this.httpClient.get<User[]>(this.baseURL);
+  getAllUsers(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl);
   }
 
-  createUser(user: User): Observable<User> {
-    return this.httpClient.post<User>(this.baseURL, user);
+  // ✅ Utilisé par le login pour récupérer idClub du responsable
+  getUserById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/${id}`);
   }
 
-  getUserById(id: number): Observable<User> {
-    return this.httpClient.get<User>(`${this.baseURL}/${id}`);
+  assignClub(userId: number, clubId: number): Observable<any> {
+    return this.http.put(`${this.apiUrl}/assign-club/${userId}/${clubId}`, {});
   }
 
   deleteUser(id: number): Observable<void> {
-    return this.httpClient.delete<void>(`${this.baseURL}/${id}`);
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

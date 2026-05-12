@@ -12,15 +12,26 @@ export class FormComponent {
     nom: '',
     mail: '',
     logo: '',
-    actif: true
+    actif: true,
+    description: ''
   };
-
-  constructor(private clubService: ClubService) {}
+  selectedFile!: File;
+  constructor(private clubService: ClubService) { }
 
   save() {
-    this.clubService.createClub(this.club).subscribe(() => {
-      alert('Club créé !');
+
+    this.clubService.createClub(this.club).subscribe({
+
+      next: () => {
+        alert('Club créé !');
+      },
+
+      error: (err) => {
+        console.error(err);
+        alert('Erreur création club');
+      }
     });
   }
-  
+  onFileSelected(event: any) { this.selectedFile = event.target.files[0]; console.log(this.selectedFile); }
 }
+

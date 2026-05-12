@@ -1,0 +1,40 @@
+<div class="container">
+
+  <h1>Demandes d'adhésion</h1>
+
+  <p *ngIf="adhesions.length === 0" class="empty-msg">
+    Aucune demande pour votre club.
+  </p>
+
+  <div class="cards">
+
+    <div class="card" *ngFor="let a of adhesions">
+
+      <h3>{{ a.username }}</h3>
+      <p>Club : <strong>{{ a.clubName }}</strong></p>
+      <p>Date : {{ a.dateDemandeAdhesion | date:'dd/MM/yyyy' }}</p>
+
+      <!-- Badge statut avec couleur dynamique -->
+      <p>
+        Statut :
+        <span class="badge" [class.en-attente]="a.status === 'EN_ATTENTE'" [class.accepte]="a.status === 'ACCEPTE'"
+          [class.refuse]="a.status === 'REFUSE'">
+          {{ a.status }}
+        </span>
+      </p>
+
+      <div class="actions">
+    
+<button (click)="accepter(a.id)">Accepter</button> 
+
+
+<button class="btn-refuse" (click)="refuser(a.id)">
+  Refuser
+</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

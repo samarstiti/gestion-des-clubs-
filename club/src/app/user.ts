@@ -5,4 +5,6 @@ export class User {
   telephone!: string;
   mot_de_passe!: string;
   role!: string;
+  nomClub!: string;
+  idClub!: number;
 }

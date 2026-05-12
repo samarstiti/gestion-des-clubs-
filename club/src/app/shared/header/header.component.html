@@ -1,14 +1,28 @@
 <nav class="navbar">
-  <div class="logo">
-    Gestion des Clubs
-  </div>
-  <ul class="nav-links">
-    <li><a routerLink="/">Accueil</a></li>
-    <li><a routerLink="/">Clubs</a></li>
 
-    <li *ngIf="isLoggedIn">
-      <a (click)="logout()" style="cursor:pointer;">Logout</a>
+  <div class="logo">
+    Gestion Club
+  </div>
+
+  <ul class="nav-links">
+
+    <ng-container *ngIf="role === 'Etudiant'">
+  <!-- Menu Etudiant -->
+    </ng-container>
+    <ng-container *ngIf="role === 'Responsable'">
+
+      <li>
+        <a routerLink="/gestion-club">Gestion Club</a>
+      </li>
+      <li>
+        <a routerLink="/membres">Membres</a>
+      </li>
+
+    </ng-container>
+    <li>
+      <button (click)="logout()">Logout</button>
     </li>
 
   </ul>
+
 </nav>

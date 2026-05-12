@@ -1,9 +1,5 @@
-<!--<app-header></app-header>-->
-
-<app-admin-navbar></app-admin-navbar>
-
-<app-admin-users></app-admin-users>
-<app-admin-home></app-admin-home>
-
-<!--<router-outlet></router-outlet>
-<app-club-form></app-club-form>-->
+<app-admin-navbar *ngIf="isAdmin"></app-admin-navbar>
+<!--<app-header *ngIf="isResponsable"></app-header>
+<app-header *ngIf="isEtudiant"></app-header>-->
+<app-header *ngIf="isUser"></app-header>
+<router-outlet></router-outlet>

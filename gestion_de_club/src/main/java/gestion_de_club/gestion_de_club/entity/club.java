@@ -1,8 +1,6 @@
 package gestion_de_club.gestion_de_club.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Getter
@@ -12,11 +10,14 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class club {
+
     @Id
-    @GeneratedValue
-    Long  id;
-    String nom;
-    String mail;
-    String logo;
-    Boolean actif = true;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nom;
+    private String mail;
+    private String logo;
+    private Boolean actif = true;
+    private String description;
 }

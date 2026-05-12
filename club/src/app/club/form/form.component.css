@@ -1,75 +1,97 @@
+
 /* ===== PAGE ===== */
+
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f2f7f4;
+  margin: 0;
+  padding: 0;
+  background: #f4f7fb;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 /* ===== TITLE ===== */
+
 h2 {
   text-align: center;
   margin-top: 40px;
-  color: #1b5e20;
-  font-weight: 600;
+  color: #1e293b;
+  font-size: 32px;
 }
 
-/* ===== FORM CONTAINER ===== */
+/* ===== FORM ===== */
+
 form {
-  width: 100%;
-  max-width: 420px;
+  width: 420px;
   margin: 30px auto;
-  padding: 25px;
-  background: #ffffff;
+  background: white;
+  padding: 30px;
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  border: 1px solid #e0efe5;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 /* ===== INPUTS ===== */
-form input {
+
+input,
+textarea {
   width: 100%;
-  padding: 12px 14px;
-  margin-bottom: 15px;
+  padding: 14px;
+  border: 1px solid #dbe2ea;
   border-radius: 10px;
-  border: 1px solid #c8e6c9;
-  background: #f9fdfb;
-  font-size: 14px;
-  transition: all 0.25s ease;
+  font-size: 15px;
+  transition: 0.3s;
+  box-sizing: border-box;
 }
 
-/* Focus input */
-form input:focus {
-  border-color: #43a047;
+/* ===== TEXTAREA ===== */
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ===== FOCUS ===== */
+
+input:focus,
+textarea:focus {
   outline: none;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.15);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
 }
 
 /* ===== BUTTON ===== */
-form button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #4CAF50, #2e7d32);
+
+button {
+  background: #00652c;
   color: white;
-  font-size: 15px;
-  font-weight: 600;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: 0.3s;
+  font-weight: bold;
 }
 
-/* Hover button */
-form button:hover {
+/* ===== BUTTON HOVER ===== */
+
+button:hover {
+  background: #262a27;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(76, 175, 80, 0.3);
 }
 
-/* Active click */
-form button:active {
-  transform: scale(0.98);
-}
+/* ===== RESPONSIVE ===== */
 
-/* ===== PLACEHOLDER ===== */
-form input::placeholder {
-  color: #9e9e9e;
+@media (max-width: 500px) {
+
+  form {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
 }

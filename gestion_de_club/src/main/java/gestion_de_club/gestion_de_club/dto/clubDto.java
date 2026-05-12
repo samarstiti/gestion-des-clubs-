@@ -9,8 +9,10 @@ import lombok.Setter;
 public class clubDto {
 
     private Long id;
-   private  String nom;
+    private  String nom;
     private String mail;
     private String logo;
     private boolean actif;
+    private String description;
+
 }
